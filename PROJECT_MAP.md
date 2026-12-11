@@ -94,14 +94,14 @@
 - service: Google Calendar（主日历，唯一真相源；2026-10-13 起）
 - calendar_id: zzm3312@outlook.com
 - timezone: Asia/Shanghai
-- access: 当前环境有 Google Calendar 连接器就用连接器（如 claude.ai，用户本人账户授权）；没有就用服务账号 calendar-bot@my-calendar-509705.iam.gserviceaccount.com，已被授予该日历“更改活动”权限，密钥在各设备 `~/.config/gcal-service-account.json`。两者都没有时如实说明尚未读写。
-- tooling: 服务账号方式用各设备的 my-calendar 技能 `scripts/gcal.py`（list / add / delete / free；默认走 127.0.0.1:7897 代理）。该脚本不在主库，只有没有连接器的设备需要。
+- access: 当前环境有 Google Calendar 连接器/MCP 就用连接器/MCP（如 SER8 上 T3 Code 的 `google-calendar` MCP `@cocal/google-calendar-mcp`，或 claude.ai 连接器）；没有就用服务账号 calendar-bot@my-calendar-509705.iam.gserviceaccount.com，已被授予该日历“更改活动”权限，密钥在各设备 `~/.config/gcal-service-account.json`。服务账号模式下（含 SER8 T3 Code MCP）须显式传 `calendarId: zzm3312@outlook.com`。两者都没有时如实说明尚未读写。
+- tooling: SER8 T3 Code 已配置 `google-calendar` MCP（`@cocal/google-calendar-mcp` + 服务账号密钥 + `127.0.0.1:7897` 代理，2026-12-11 起；同时已配置官方远程 `notion` MCP `https://mcp.notion.com/mcp`，待首次 OAuth 授权）；无连接器/MCP 的设备仍可用 my-calendar 技能 `scripts/gcal.py`（list / add / delete / free；默认走 127.0.0.1:7897 代理）。该脚本不在主库，只有没有连接器的设备需要。
 - lookup: 用当前可用的方式按绝对日期查询与写入；写入前先查冲突，写入后回读核对。
 - freshness: 以日历实时内容为准；旧会话只帮助消歧，不能证明事件仍存在。
 - sync: 写入后自动同步到手机系统日历与 Notion Calendar（用户侧已连接同一账户）。
 - retired: 旧 Notion「日程」库（database_id 8ee00760-8cab-4ee3-afba-39d5ad76725b）同日退役，勿再写入。
-- verified_on: 2026-10-13
-- verification: 服务账号在 Mac 与 SER8 两端完成读写实测（测试条目写入 + 回读）；claude.ai 连接器 2026-10-14 只读核实主日历与时区，尚未做写入实测。
+- verified_on: 2026-12-11
+- verification: 2026-10-13 服务账号脚本在 Mac 与 SER8 两端完成读写实测；2026-10-14 claude.ai 连接器只读核实主日历与时区；2026-12-11 SER8 `@cocal/google-calendar-mcp` 服务账号模式完成 `list-events` 实测（返回真实日程）。
 
 ### Diary
 
@@ -169,21 +169,21 @@
 
 - source_thread: 019ffe20-06b3-7713-b445-5b09f664db15
 - title: 早报
-- scheduler: Claude Code 定时任务「每日早报」https://claude.ai/code/routines/trig_01X5AHczQFhXsv2QRrty2LFU ，每天北京时间约 06:00（cron 05:55，含周六），只跑每日简报分支；Claude Code 定时任务「每周深读」https://claude.ai/code/routines/trig_01HQN7vyTPSv7x6e36eJoeyT ，每周六北京时间约 12:00（cron 11:55），只跑每周深读分支。结果都在当次会话里并推送手机（2026-10-14 起；Codex automation-2 已由用户停用）。定时任务提示词只负责触发并指向 claude.ai 上安装的技能副本，规则都写在技能里（2026-11-13）。
+- scheduler: SER8（`DESKTOP-7F43U5M`）T3 Code 定时任务（项目 `personal-agent-pack`，默认模型 `antigravity / gemini-4-neon` High，2026-12-11 起接管）：「每日早报」`scheduled-task:024a1d8f-633d-4486-8b7f-28d0723c584b`，每天北京时间 05:55（含周六），只跑每日简报分支；「每周深读」`scheduled-task:37d7dc07-8f2f-4b9f-a6e8-df0201d719e3`，每周六北京时间 11:55，只跑每周深读分支。两项均由 `gemini-4-neon`（High）与 `codex / gpt-6.2-sol`（High）分别独立执行后由 `gemini-4-neon` 合并核验（规则写在 `skills/fact-first-briefing/SKILL.md`）。结果在每次新建的 T3 Code 线程中输出。定时任务提示词只负责触发并指向主库技能原件。原 Claude Code 定时任务（`trig_01X5AHczQFhXsv2QRrty2LFU`、`trig_01HQN7vyTPSv7x6e36eJoeyT`）待用户停用。
 - lookup: 用网络一手来源核实新闻；每个分支按周期只触发一次，不需查找往期去重。
-- freshness: 调度时间以 routine 页面为准，修改时同步本条。
+- freshness: 调度时间以 SER8 T3 Code 定时任务为准，修改时同步本条。
 
 ### 每周回顾
 
 - source_thread: 019fff53-320a-75e2-aa55-132bff7dfc8c
 - title: 每周回顾
-- scheduler: Claude Code 定时任务「每周回顾」https://claude.ai/code/routines/trig_01P9W8nRKDQ7vvLxvb3PyPwi ，每周日北京时间约 21:00（cron 20:55；用户 2026-10-23 由周五改为周日），只读不写，结果在当次会话里（2026-10-14 起；Codex automation 已由用户停用，不做兜底）。提示词只负责触发，规则在 weekly-review 技能里（2026-11-13）。
+- scheduler: SER8（`DESKTOP-7F43U5M`）T3 Code 定时任务「每周回顾」`scheduled-task:2f34c848-c127-4673-8848-04e26204c9fd`（项目 `personal-agent-pack`，默认模型 `antigravity / gemini-4-neon` High，2026-12-11 起接管），每周日北京时间 20:55，只读不写，结果在每次新建的 T3 Code 线程中输出。提示词只负责触发，规则在 `skills/weekly-review/SKILL.md` 里。原 Claude Code 定时任务（`trig_01P9W8nRKDQ7vvLxvb3PyPwi`）待用户停用。
 - lookup: 读当前 Notion 目标、本周 Diary 与日历；读不到的会话来源在结果中说明。
 - freshness: 按自然周；配置变更、讨论或失败运行不算完成回顾。
 
 ### daily_review
 
-- scheduler: Claude Code 定时任务「每晚回顾」https://claude.ai/code/routines/trig_01MrqzJ3ALN5PTavdF3GJSry ，每天北京时间约 23:00（cron 22:55），按 schedule-and-diary 第三节执行，结果在当次会话里，补充直接回复该会话（2026-10-14 起；Codex automation-3 已由用户停用）。提示词只负责触发，规则在技能里（2026-11-13）。
+- scheduler: SER8（`DESKTOP-7F43U5M`）T3 Code 定时任务「每晚回顾」`scheduled-task:d39ea6f2-7570-41a4-a8cf-4ddde9796634`（项目 `personal-agent-pack`，默认模型 `antigravity / gemini-4-neon` High，2026-12-11 起接管），每天北京时间 22:55，按 `skills/schedule-and-diary/SKILL.md` 第三节执行，结果在每次新建的 T3 Code 线程中输出，补充直接回复该线程。提示词只负责触发，规则在技能原件里。原 Claude Code 定时任务（`trig_01MrqzJ3ALN5PTavdF3GJSry`）待用户停用。
 - context_reference: ~/Documents/Dariy/AI_CONTEXT.md
 - lookup: 日历预约为输入，Notion Diary 为输出；按所回顾日期读取当天事件与现有记录。
 - freshness: 被明确要求回顾或上述定时任务触发时才执行。

@@ -25,6 +25,7 @@
 - 思维场：读取完整三轮会话及 Notion 页面；流程中标为“方法建议”的部分是本次整理，不表示用户已认可所有外部理论。
 - 早报：保存当前提示中的选题与证据规则。原始用户曾要求 09:00，最新调度提示写 06:00；Hub 不替用户裁定调度时间，不改现有自动化。
 - 定时任务提示词里的补丁合并回技能（2026-11-13 用户要求，为减少维护负担）：每晚回顾更正时 Diary 与日历一起改（2026-10-22）、周回顾由周五改为周日（2026-10-23）、早报加入北京与清华生活信息（2026-10-25）、早报借助 SER8 上的 Command Code 辅助检索（2026-10-26）、早报加入 Polymarket 预测对照（2026-11-08），以及各任务共用的北京时间核对、只读与输出约定。此后定时任务提示词只负责触发并指向技能，规则只在技能原件里改。
+- 调度迁移至 SER8 T3 Code（2026-12-11 用户要求）：在 SER8（`DESKTOP-7F43U5M`）的 T3 Code 上配置 `google-calendar`（`@cocal/google-calendar-mcp` 服务账号模式）与 `notion`（`https://mcp.notion.com/mcp`）两个 MCP 服务器，注册 `personal-agent-pack` 项目（默认模型 `antigravity / gemini-4-neon` High）并迁入「每日早报」「每周深读」「每周回顾」「每晚回顾」四个定时任务；同时按用户要求在 [fact-first-briefing](skills/fact-first-briefing/SKILL.md) 中加入早报与每周深读的双模型并行独立执行与合并规则（`gemini-4-neon` High + `codex / gpt-6.2-sol` High，由 `gemini-4-neon` 合并），同步更新 [PROJECT_MAP.md](PROJECT_MAP.md)。
 
 ## 其他来源
 - 个人身份与称呼：Codex 历史记忆 2026-07-13 identity-and-address；2026-09-04 用户“我现在是清华大学电子系的博士生”的陈述。属于历史身份信息，未当作实时验证。
