@@ -11,6 +11,8 @@
 
 ## 设备与环境
 
+- 订阅管理（2026-12-12 用户确认）：Claude 和 Gemini 均通过 Google Play 应用内订阅。
+
 - MacBook Air（16GB 内存）：日常主力机；磁盘和内存长期紧张，做占空间或吃内存的操作前先查余量并提醒。
 - Windows 台式机（DESKTOP-7F43U5M）与 SER8 是同一台机器，即实验室常驻主机（见 [project map](../PROJECT_MAP.md)）；2026-10-17 用户明确说明。
 - 手机：vivo X80（Android）；随身接入端——日程、消息与 NAS 的移动入口。手机相册已于 2026-10-20 全量归档至 SER8 NAS（`生活\手机相册\`：Camera 8,607 个 + Pictures 5,522 个 + DCIM 零碎 82 个，合计 77.2 GB，逐文件核对一致），手机端已清理（释放 78 GB）。实验室网络已并入手机自带 Clash（CMFA）：组「🔬 实验室直连」经 WireGuard 出站（10.88.0.15，2026-10-15 起，实测 ~91ms 通内网），开 Clash 即直达 192.168.1.0/24（NAS 网页版 http://192.168.1.45:8080）；因此手机上不装 WireGuard App。配置快照：手机 /sdcard/Download/clash-phone-static-v8.yaml，Mac 主副本 ~/.rmvpn/phone-clash-v8.yaml。注意：CMFA「网络」设置里必须关闭「绕过私有网络」，否则 192.168.x 流量不走隧道（Clash 内测速正常但浏览器打不开，即此症状）。
