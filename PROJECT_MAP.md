@@ -169,7 +169,7 @@
 
 - source_thread: 019ffe20-06b3-7713-b445-5b09f664db15
 - title: 早报
-- scheduler: SER8（`DESKTOP-7F43U5M`）T3 Code 定时任务（项目 `personal-agent-pack`，默认模型 `antigravity / gemini-4-neon` High，2026-12-11 起接管）：「每日早报」`scheduled-task:024a1d8f-633d-4486-8b7f-28d0723c584b`，每天北京时间 05:55（含周六），只跑每日简报分支；「每周深读」`scheduled-task:37d7dc07-8f2f-4b9f-a6e8-df0201d719e3`，每周六北京时间 11:55，只跑每周深读分支。两项均由 `gemini-4-neon`（High）与 `codex / gpt-6.2-sol`（High）分别独立执行后由 `gemini-4-neon` 合并核验（规则写在 `skills/fact-first-briefing/SKILL.md`）。结果在每次新建的 T3 Code 线程中输出。定时任务提示词只负责触发并指向主库技能原件。原 Claude Code 定时任务（`trig_01X5AHczQFhXsv2QRrty2LFU`、`trig_01HQN7vyTPSv7x6e36eJoeyT`）待用户停用。
+- scheduler: SER8（`DESKTOP-7F43U5M`）T3 Code 定时任务（项目 `personal-agent-pack`，默认模型 `antigravity / gemini-4-neon` High，2026-12-11 起接管）：「每日早报」`scheduled-task:024a1d8f-633d-4486-8b7f-28d0723c584b`，每天北京时间 05:55（含周六），只跑每日简报分支；「每周深读」`scheduled-task:37d7dc07-8f2f-4b9f-a6e8-df0201d719e3`，每周六北京时间 11:55，只跑每周深读分支。两项均由 `gemini-4-neon`（High）与 `codex / gpt-6.3-astra`（2026-12-13 由 `gpt-6.2-sol` 切换）分别独立执行后由 `gemini-4-neon` 合并核验（规则写在 `skills/fact-first-briefing/SKILL.md`）。结果在每次新建的 T3 Code 线程中输出。定时任务提示词只负责触发并指向主库技能原件。原 Claude Code 定时任务（`trig_01X5AHczQFhXsv2QRrty2LFU`、`trig_01HQN7vyTPSv7x6e36eJoeyT`）待用户停用。
 - lookup: 用网络一手来源核实新闻；每个分支按周期只触发一次，不需查找往期去重。
 - freshness: 调度时间以 SER8 T3 Code 定时任务为准，修改时同步本条。
 
