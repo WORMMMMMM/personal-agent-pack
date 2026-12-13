@@ -20,6 +20,12 @@
 - lookup: 部署与运行现状以主机实际状态为准，不在主库记录进度。
 - 主机身份：本机 Windows 台式机（DESKTOP-7F43U5M）提供 SMB 共享 `NAS`（2026-10-19 起指向 `C:\Users\ziming`，NAS 数据在其 `NAS` 子目录），即 SER8 工作空间所在的那台常开主机（2026-10-18 核实）。
 
+### 语音收件箱（SER8）
+
+- 入口：NAS 资料目录下 `VoiceInbox/incoming/`，仅放待转写的录音。手机自动上传尚未验证。
+- 处理：SER8 Windows 计划任务 `VoiceInbox` 每分钟检查，`workspace/voice-inbox/inbox.py` 调用 `video-pipeline` 本地 Qwen3 ASR。`VoiceInbox/notes/<音频 SHA256>/` 保留原音、`note.txt` 和带时间戳的 `transcript.json`。错误见 `VoiceInbox/state/errors.log`。仅收件转写，不自动分发或执行口述内容。
+- 验证：2026-12-13 合成中文 M4A 已通过后台任务转写。
+
 ### GLM（TsingYun 中转站）
 
 - 用途：给批量、重复、可并行的工程活与常驻任务提供便宜额度；对应 [TEAM.md](TEAM.md) 的中级工程师。
