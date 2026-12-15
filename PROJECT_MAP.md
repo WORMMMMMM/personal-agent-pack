@@ -26,9 +26,10 @@
 
 ### 语音收件箱（SER8）
 
-- 入口：NAS 资料目录下 `VoiceInbox/incoming/`，仅放待转写的录音。手机自动上传尚未验证。
-- 处理：SER8 Windows 计划任务 `VoiceInbox` 每分钟检查，`workspace/voice-inbox/inbox.py` 调用 `video-pipeline` 本地 Qwen3 ASR。`VoiceInbox/notes/<音频 SHA256>/` 保留原音、`note.txt` 和带时间戳的 `transcript.json`。错误见 `VoiceInbox/state/errors.log`。仅收件转写，不自动分发或执行口述内容。
-- 验证：2026-12-13 合成中文 M4A 已通过后台任务转写。
+- 入口：NAS 资料目录下 `VoiceInbox/incoming/`，仅放待转写的录音。手机端（vivo X80）已通过 FolderSync 单向上传 `/sdcard/Recordings/Record/`（即时同步 + 每 5 分钟定时，允许 Wi-Fi 与 5G 计量连接，排除 2026-12-13 前旧录音及 `Call`/`SmartAnswer` 等子目录，已开允许后台耗电与自启动）。
+- 处理：SER8 Windows 计划任务 `VoiceInbox` 每分钟检查，`workspace/voice-inbox/inbox.py` 调用 `video-pipeline` 本地 Qwen3 ASR。`VoiceInbox/notes/<音频 SHA256>/` 保留原音、`note.txt` 和带时间戳的 `transcript.json`。错误见 `VoiceInbox/state/errors.log`。
+- 分发：采用半自动整理（2026-12-15 用户确认），规则在 [schedule-and-diary](skills/schedule-and-diary/SKILL.md) 第五节，并接入每晚回顾；只处理无 `triaged.json` 的新条目，确认后再写入 Notion Diary / 目标进展 / 日历并写入 `triaged.json` 标记。
+- 验证：2026-12-14 至 2026-12-15 已完成 vivo X80 真实录音经 5G + WireGuard 自动上传与本地 Qwen3 ASR 转写全链路实测。
 
 ### GLM（TsingYun 中转站）
 
