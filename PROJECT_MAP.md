@@ -60,7 +60,7 @@
 
 - 用途：TsingYun 战队哨兵的感知与导航。
 - 仓库：https://github.com/TsingYun-RoboMaster/RM_Vision_Sentry
-- 开发入口（2026-12-17 核对）：Mac 上 T3 Code「哨兵导航」对应 `~/RM_Vision_Sentry/`，地图工具另在 `~/workspace/navigation_map_tool/`。SER8 上的 `~/workspace/RM_Vision_Sentry/` 与 Mac 可能处于不同分支，续开发前核对工作树、提交和部署版本。
+- 开发入口（2026-12-17 核对）：SER8 上 T3 Code「哨兵导航」主目录为 `~/workspace/T3/RM_Vision_Sentry/`。Mac 原项目保留历史会话，目录为 `~/RM_Vision_Sentry/`，地图工具另在 `~/workspace/navigation_map_tool/`。SER8 上的 `~/workspace/RM_Vision_Sentry/` 与 Mac 可能处于不同分支，续开发前核对工作树、提交和部署版本。
 - 历史讨论：T3 项目下按地形感知与过洞、实车与地图、定位规划与脱困、学习式感知、仿真性能与调研、早期仓库与适配分为六个线程。首条消息有本地会话来源编号。
 - 硬件：Jetson Thor 与 NUC，在实验室内网（见 [个人信息](profile/about.md)）。
 - lookup: 先读仓库内的 AGENTS.md／AI_CONTEXT.md 等上下文文件，以仓库和实机现状为准。
@@ -68,7 +68,7 @@
 ### 光谱偏振
 
 - 用途：光谱偏振重建、相机采集与机器狗验证、论文图制作。
-- 开发入口（2026-12-17 核对）：Mac 上 T3 Code「光谱偏振」对应机器人演示仓库 `~/Spectral-Polarization-Robot-Demo/`。分析与作图材料在 `~/workspace/偏振分析/` 和 `~/workspace/论文Fig6/`。SER8 上的研究资料在 `~/workspace/spectro-polarimetric-robot/`，训练代码和权重需按实验记录核对所在机器与版本。
+- 开发入口（2026-12-17 核对）：SER8 上 T3 Code「光谱偏振」主目录为 `~/workspace/T3/Spectral-Polarization-Robot-Demo/`。Mac 原项目保留历史会话，目录为 `~/Spectral-Polarization-Robot-Demo/`。分析与作图材料在 `~/workspace/偏振分析/` 和 `~/workspace/论文Fig6/`。SER8 上的研究资料在 `~/workspace/spectro-polarimetric-robot/`，训练代码和权重需按实验记录核对所在机器与版本。
 - 历史讨论：T3 项目下按重建网络与训练、相机与机器狗及论文图分为两个线程，首条消息有本地会话来源编号。
 
 ### 课程
